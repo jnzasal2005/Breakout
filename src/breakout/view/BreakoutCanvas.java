@@ -71,11 +71,11 @@ public class BreakoutCanvas extends GCanvas {
         headGraphic.setFillColor(Color.LIGHT_GRAY);
         add(headGraphic);
 
-        GLabel scoreLabel = new GLabel("Score: " + gameModel.getScore(), 20, 25);
+        GLabel scoreLabel = new GLabel("Score: " + gameModel.getPlayer().getScore(), 20, 25);
         scoreLabel.setColor(Color.BLACK);
         add(scoreLabel);
 
-        GLabel livesLabel = new GLabel("Lives: " + gameModel.getLives(), 650, 25);
+        GLabel livesLabel = new GLabel("Lives: " + gameModel.getPlayer().getLives(), 650, 25);
         livesLabel.setColor(Color.BLACK);
         add(livesLabel);
 }

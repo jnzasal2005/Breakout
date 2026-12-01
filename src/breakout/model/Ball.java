@@ -2,8 +2,7 @@ package breakout.model;
 
 public class Ball {
 
-    //attributes:
-
+    // attributes
     private double x;
     private double y;
 
@@ -13,68 +12,59 @@ public class Ball {
     private double vx;
     private double vy;
 
-    //constructor 
-    public Ball (double x , double y , double vx , double vy ){
-        this.vx = vx;
-        this.vy = vy;
 
+    // constructor
+    public Ball(double x, double y, double vx, double vy) {
         this.x = x;
         this.y = y;
+
+        this.vx = vx;
+        this.vy = vy;
 
         this.width = 16;
         this.height = 16;
     }
-    
-    // methods:
-    public void move() {
-        x += vx;
-        y += vy;
+
+
+
+    // getters and setters
+    public double getX() {
+        return x;
     }
 
-    public void reset() {
-        x = 392;
-        y = 529;
-        vx = 0;
-        vy = 0;
+    public void setX(double x) {
+        this.x = x;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public void setY(double y) {
+        this.y = y;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public double getVx() {
+        return vx;
     }
 
     public void setVx(double vx) {
         this.vx = vx;
     }
 
+    public double getVy() {
+        return vy;
+    }
+
     public void setVy(double vy) {
         this.vy = vy;
-    }
-
-    public void setX(double x){
-        this.x = x;
-    }
-
-    public void setY(double y){
-        this.y = y;
-    }
-
-    public double getX() {
-        return this.x;
-    }
-
-    public double getY() {
-        return this.y;
-    }
-
-    public int getWidth() {
-        return this.width;
-    }
-
-    public int getHeight() {
-        return this.height;
-    }
-
-    public double getVx() {
-        return this.vx;
-    }
-
-    public double getVy() {
-        return this.vy;
     }
 }

@@ -2,8 +2,7 @@ package breakout.model;
 
 public class Brick {
 
-    //attributes:
-
+    // attributes
     private double x;
     private double y;
 
@@ -13,38 +12,38 @@ public class Brick {
     private boolean destroyed;
 
     // constructor
-    public Brick (double x, double y , int width, int height ) {
+    public Brick(double x, double y, int width, int height) {
         this.x = x;
         this.y = y;
+
         this.width = width;
         this.height = height;
+
         this.destroyed = false;
     }
-    // methods
 
-    public void destroy() {
-        this.destroyed = true;
-    }
-
-    public boolean isDestroyed (){
-        return this.destroyed;
-    }
-    
- public double getX() {
-        return this.x;
+    // getters and setters
+    public double getX() {
+        return x;
     }
 
     public double getY() {
-        return this.y;
+        return y;
     }
 
     public int getWidth() {
-        return this.width;
+        return width;
     }
 
     public int getHeight() {
-        return this.height;
+        return height;
     }
 
+    public boolean isDestroyed() {
+        return destroyed;
+    }
 
+    public void setDestroyed(boolean destroyed) {
+        this.destroyed = destroyed;
+    }
 }
