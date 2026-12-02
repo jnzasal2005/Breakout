@@ -1,9 +1,10 @@
+
 package breakout.controller;
 
 import javax.swing.Timer;
+
 import breakout.model.GameModel;
 import breakout.model.GameState;
-import breakout.view.BreakoutCanvas;
 
 
 public class GameModelManager {
@@ -11,7 +12,8 @@ public class GameModelManager {
     // attributes
     private Timer timer;
     private GameModel gameModel;
-    private BreakoutCanvas breakoutCanvas;
+    private ModelViewManager modelViewManager;
+
     private BallStateManager ballStateManager;
     private BrickStateManager brickStateManager;
     private PaddleStateManager paddleStateManager;
@@ -19,10 +21,11 @@ public class GameModelManager {
 
 
     // constructor
-    public GameModelManager(GameModel gameModel, BreakoutCanvas breakoutCanvas) {
+    public GameModelManager(GameModel gameModel, ModelViewManager modelViewManager) {
 
         this.gameModel = gameModel;
-        this.breakoutCanvas = breakoutCanvas;
+        this.modelViewManager = modelViewManager;
+
         this.brickStateManager = new BrickStateManager(gameModel);
         this.ballStateManager = new BallStateManager(gameModel, brickStateManager);
         this.paddleStateManager = new PaddleStateManager(gameModel);
@@ -114,9 +117,7 @@ public class GameModelManager {
 
     // redraw the game
     private void redraw() {
-
-        breakoutCanvas.removeAll();
-        breakoutCanvas.drawGame();
+        modelViewManager.redraw();
     }
 
 
@@ -179,5 +180,11 @@ public class GameModelManager {
             paddleStateManager.movePaddleRight();
             redraw();
         }
+    }
+
+
+    // get current game state
+    public GameState getGameState() {
+        return gameModel.getGameState();
     }
 }

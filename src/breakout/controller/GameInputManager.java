@@ -1,23 +1,27 @@
+
 package breakout.controller;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
-import breakout.view.BreakoutCanvas;
+import breakout.view.ModelView;
 
 
 public class GameInputManager implements KeyListener {
 
     // attributes
     private GameModelManager gameModelManager;
+    private ModelView modelView;
 
 
     // constructor
-    public GameInputManager(GameModelManager gameModelManager, BreakoutCanvas canvas) {
+    public GameInputManager(GameModelManager gameModelManager, ModelView modelView) {
 
         this.gameModelManager = gameModelManager;
-        canvas.addKeyListener(this);
-        canvas.setFocusable(true);
+        this.modelView = modelView;
+
+        modelView.addKeyListener(this);
+        modelView.setFocusable(true);
     }
 
 

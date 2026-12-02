@@ -6,33 +6,36 @@ import acm.graphics.*;
 import breakout.model.GameModel;
 import breakout.model.GameState;
 
-public class BreakoutCanvas extends GCanvas {
+public class ModelView extends GCanvas {
 
-    //attributes
+    // attributes
     private GameModel gameModel;
 
+
     // constructor
-    public BreakoutCanvas(GameModel gameModel) {
+    public ModelView(GameModel gameModel) {
         this.gameModel = gameModel;
     }
 
+
     // methods
 
-    public void drawBall () {
+    public void drawBall() {
 
-        GOval ballGraphic = new GOval (
-            gameModel.getBall().getX() , 
-            gameModel.getBall().getY() , 
-            gameModel.getBall().getWidth() , 
+        GOval ballGraphic = new GOval(
+            gameModel.getBall().getX(),
+            gameModel.getBall().getY(),
+            gameModel.getBall().getWidth(),
             gameModel.getBall().getHeight()
-        );   
+        );
 
         ballGraphic.setFilled(true);
-        add (ballGraphic);
+        add(ballGraphic);
     }
 
-    public void drawPaddle () {
-        
+
+    public void drawPaddle() {
+
         GRect paddleGraphic = new GRect(
             gameModel.getPaddle().getX(),
             gameModel.getPaddle().getY(),
@@ -41,9 +44,9 @@ public class BreakoutCanvas extends GCanvas {
         );
 
         paddleGraphic.setFilled(true);
-        add (paddleGraphic);
-
+        add(paddleGraphic);
     }
+
 
     public void drawBricks() {
 
@@ -64,21 +67,28 @@ public class BreakoutCanvas extends GCanvas {
         }
     }
 
+
     public void drawStatusBar() {
-        GRect headGraphic = new GRect (0, 0, 800, 35);
+
+        GRect headGraphic = new GRect(0, 0, 800, 35);
         headGraphic.setColor(Color.BLACK);
         headGraphic.setFilled(true);
         headGraphic.setFillColor(Color.LIGHT_GRAY);
         add(headGraphic);
 
-        GLabel scoreLabel = new GLabel("Score: " + gameModel.getPlayer().getScore(), 20, 25);
+        GLabel scoreLabel = new GLabel(
+            "Score: " + gameModel.getPlayer().getScore(), 20, 25
+        );
         scoreLabel.setColor(Color.BLACK);
         add(scoreLabel);
 
-        GLabel livesLabel = new GLabel("Lives: " + gameModel.getPlayer().getLives(), 650, 25);
+        GLabel livesLabel = new GLabel(
+            "Lives: " + gameModel.getPlayer().getLives(), 650, 25
+        );
         livesLabel.setColor(Color.BLACK);
         add(livesLabel);
-}
+    }
+
 
     public void drawGameState() {
 
@@ -86,7 +96,7 @@ public class BreakoutCanvas extends GCanvas {
             GLabel gameStateGraphic = new GLabel("READY TO PLAY!", 300, 320);
             add(gameStateGraphic);
         }
-        
+
         if (gameModel.getGameState() == GameState.PAUSED) {
             GLabel gameStateGraphic = new GLabel("PAUSED", 300, 320);
             add(gameStateGraphic);
@@ -95,7 +105,6 @@ public class BreakoutCanvas extends GCanvas {
         if (gameModel.getGameState() == GameState.GAME_OVER) {
             GLabel gameStateGraphic = new GLabel("GAME OVER!", 300, 320);
             add(gameStateGraphic);
-
         }
 
         if (gameModel.getGameState() == GameState.VICTORY) {
@@ -104,7 +113,9 @@ public class BreakoutCanvas extends GCanvas {
         }
     }
 
+
     public void drawGame() {
+
         drawBricks();
         drawPaddle();
         drawBall();
@@ -112,11 +123,3 @@ public class BreakoutCanvas extends GCanvas {
         drawGameState();
     }
 }
-    
-
-
-
-
-
-
-
