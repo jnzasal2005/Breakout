@@ -11,6 +11,7 @@ public class Brick {
 
     private boolean destroyed;
 
+
     // constructor
     public Brick(double x, double y, int width, int height) {
         this.x = x;
@@ -22,7 +23,8 @@ public class Brick {
         this.destroyed = false;
     }
 
-    // getters and setters
+
+    // getters
     public double getX() {
         return x;
     }
@@ -43,7 +45,13 @@ public class Brick {
         return destroyed;
     }
 
-    public void setDestroyed(boolean destroyed) {
-        this.destroyed = destroyed;
+
+    // methods
+    public void hit() {
+        destroyed = true;
+    }
+
+    public void reset() {
+        destroyed = false;
     }
 }

@@ -3,13 +3,10 @@ package breakout.controller;
 import breakout.model.GameModel;
 import breakout.model.Brick;
 
-
 public class BrickStateManager {
 
     // attributes
     private GameModel gameModel;
-
-
 
     // constructor
     public BrickStateManager(GameModel gameModel) {
@@ -20,18 +17,16 @@ public class BrickStateManager {
 
     // methods
     public void destroyBrick(Brick brick) {
-
-        if (brick.isDestroyed() == false) {
-            brick.setDestroyed(true);
+        if (!brick.isDestroyed()) {
+            brick.hit();
         }
     }
 
 
 
     public boolean checkAllBricksDestroyed() {
-
         for (Brick brick : gameModel.getBricks()) {
-            if (brick.isDestroyed() == false) {
+            if (!brick.isDestroyed()) {
                 return false;
             }
         }
@@ -40,8 +35,8 @@ public class BrickStateManager {
     }
 
     public void resetBricks() {
-    for (Brick brick : gameModel.getBricks()) {
-        brick.setDestroyed(false);
+        for (Brick brick : gameModel.getBricks()) {
+            brick.reset();
+        }
     }
-}
 }

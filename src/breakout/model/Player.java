@@ -10,23 +10,31 @@ public class Player {
     // constructor
     public Player() {
         this.score = 0;
-        this.lives = 3;
+        this.lives = GameConstants.INITIAL_LIVES;
     }
 
-    // getters and setters
+
+    // getters
     public int getScore() {
         return score;
-    }
-
-    public void setScore(int score) {
-        this.score = score;
     }
 
     public int getLives() {
         return lives;
     }
 
-    public void setLives(int lives) {
-        this.lives = lives;
+
+    // methods
+    public void addScore(int points) {
+        score += points;
+    }
+
+    public void loseLife() {
+        lives--;
+    }
+
+    public void reset() {
+        score = 0;
+        lives = GameConstants.INITIAL_LIVES;
     }
 }

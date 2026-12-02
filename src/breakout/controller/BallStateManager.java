@@ -5,6 +5,7 @@ import breakout.model.GameModel;
 import breakout.model.Ball;
 import breakout.model.Brick;
 import breakout.model.Paddle;
+import breakout.model.GameConstants;
 
 
 public class BallStateManager {
@@ -13,51 +14,64 @@ public class BallStateManager {
     private GameModel gameModel;
     private BrickStateManager brickStateManager;
 
+
     // constructor
-public BallStateManager(GameModel gameModel, BrickStateManager brickStateManager) {
-    this.gameModel = gameModel;
-    this.brickStateManager = brickStateManager;
-}
+    public BallStateManager(GameModel gameModel, BrickStateManager brickStateManager) {
+        this.gameModel = gameModel;
+        this.brickStateManager = brickStateManager;
+    }
+
 
     // methods
     public void moveBall() {
         Ball ball = gameModel.getBall();
 
-        ball.setX(ball.getX() + ball.getVx());
-        ball.setY(ball.getY() + ball.getVy());
+        ball.move();
     }
 
 
     public void resetBall() {
         Ball ball = gameModel.getBall();
 
-        ball.setX(392);
-        ball.setY(529);
+        ball.setX(GameConstants.BALL_X);
+        ball.setY(GameConstants.BALL_Y);
         ball.setVx(0);
         ball.setVy(0);
     }
 
+
     public void checkWallCollision() {
+
         Ball ball = gameModel.getBall();
 
-        // right wall
-        if (ball.getX() + ball.getWidth() >= 800) {
-            ball.setVx(-ball.getVx());
-            ball.setX(800 - ball.getWidth());
+        if (ball.getX() + ball.getWidth() >= GameConstants.WINDOW_WIDTH) {
+            ball.reverseX();
+            ball.setX(GameConstants.WINDOW_WIDTH - ball.getWidth());
         }
 
-        // left wall
         if (ball.getX() <= 0) {
-            ball.setVx(-ball.getVx());
+            ball.reverseX();
             ball.setX(0);
         }
 
-        // top wall
-        if (ball.getY() <= 0) {
-            ball.setVy(-ball.getVy());
-            ball.setY(0);
+        // Top wall collision
+        if (ball.getY() <= GameConstants.STATUS_BAR_HEIGHT) {
+            ball.reverseY();
+            ball.setY(GameConstants.STATUS_BAR_HEIGHT);
         }
     }
+
+
+    // Keep the ball centered above the paddle
+    public void updateBallPositionOnPaddle() {
+
+        Ball ball = gameModel.getBall();
+        Paddle paddle = gameModel.getPaddle();
+
+        ball.setX(paddle.getX() + (paddle.getWidth() - ball.getWidth()) / 2.0);
+        ball.setY(paddle.getY() - ball.getHeight());
+    }
+
 
     public void checkPaddleCollision() {
 
@@ -71,27 +85,10 @@ public BallStateManager(GameModel gameModel, BrickStateManager brickStateManager
             ball.getY() < paddle.getY() + paddle.getHeight() &&
             ball.getVy() > 0) {
 
-            // calculate horizontal offset and half-width
-            double paddleCenter = paddle.getX() + paddle.getWidth() / 2.0;
-            double ballCenter = ball.getX() + ball.getWidth() / 2.0;
-            double deltaX = ballCenter - paddleCenter;
-            double halfWidth = paddle.getWidth() / 2.0;
-
-            double offset = deltaX / halfWidth;
-            offset = Math.max(-1.0, Math.min(1.0, offset));
-
-            // calculate bounce angle and preserve total velocity
-            double angle = offset * Math.toRadians(60.0);
-            double speed = Math.hypot(ball.getVx(), ball.getVy());
-
-            // apply new velocity components (always deflect upwards)
-            ball.setVx(speed * Math.sin(angle));
-            ball.setVy(-Math.abs(speed * Math.cos(angle)));
-
-            // reposition ball above the paddle
-            ball.setY(paddle.getY() - ball.getHeight());
+            ball.bounceOffPaddle(paddle);
         }
     }
+
 
     // collision with a brick occurs when ..
     // ballRight > brickLeft &
@@ -99,66 +96,67 @@ public BallStateManager(GameModel gameModel, BrickStateManager brickStateManager
     // ballBottom > brickTop &
     // ballTop < brickBottom
 
-public boolean checkBrickCollision() {
+    public boolean checkBrickCollision() {
 
-    Ball ball = gameModel.getBall();
+        Ball ball = gameModel.getBall();
 
-    for (int i = 0; i < gameModel.getBricks().size(); i++) {
+        for (int i = 0; i < gameModel.getBricks().size(); i++) {
 
-        Brick brick = gameModel.getBricks().get(i);
+            Brick brick = gameModel.getBricks().get(i);
 
-        // check if we have collision with an existing brick...
-        if ((ball.getX() + ball.getWidth() > brick.getX()) &&
-            (ball.getX() < brick.getX() + brick.getWidth()) &&
-            (ball.getY() < brick.getY() + brick.getHeight()) &&
-            (ball.getY() + ball.getHeight() > brick.getY()) &&
-            (brick.isDestroyed() == false)) {
+            // check if we have collision with an existing brick...
+            if (!brick.isDestroyed() &&
+                ball.getX() + ball.getWidth() > brick.getX() &&
+                ball.getX() < brick.getX() + brick.getWidth() &&
+                ball.getY() < brick.getY() + brick.getHeight() &&
+                ball.getY() + ball.getHeight() > brick.getY()) {
 
-            double overlapX = Math.min(ball.getX() + ball.getWidth(), brick.getX() + brick.getWidth())
-            - Math.max(ball.getX(), brick.getX());
+                double overlapX = Math.min(ball.getX() + ball.getWidth(), brick.getX() + brick.getWidth())
+                - Math.max(ball.getX(), brick.getX());
 
-            double overlapY = Math.min(ball.getY() + ball.getHeight(), brick.getY() + brick.getHeight())
-            - Math.max(ball.getY(), brick.getY());
+                double overlapY = Math.min(ball.getY() + ball.getHeight(), brick.getY() + brick.getHeight())
+                - Math.max(ball.getY(), brick.getY());
 
-            if (overlapX > overlapY) {
+                if (overlapX > overlapY) {
 
-                // vertical collision
-                if (ball.getVy() > 0) {
-                    ball.setY(brick.getY() - ball.getHeight());
+                    // vertical collision
+                    if (ball.getVy() > 0) {
+                        ball.setY(brick.getY() - ball.getHeight());
+                    }
+                    else {
+                        ball.setY(brick.getY() + brick.getHeight());
+                    }
+
+                    ball.reverseY();
                 }
+
                 else {
-                    ball.setY(brick.getY() + brick.getHeight());
+
+                    // horizontal collision
+                    if (ball.getVx() > 0) {
+                        ball.setX(brick.getX() - ball.getWidth());
+                    }
+                    else {
+                        ball.setX(brick.getX() + brick.getWidth());
+                    }
+
+                    ball.reverseX();
                 }
 
-                ball.setVy(-ball.getVy());
+                // destroy the brick
+                brickStateManager.destroyBrick(brick);
+
+                return true;
             }
-
-            else {
-
-                // horizontal collision
-                if (ball.getVx() > 0) {
-                    ball.setX(brick.getX() - ball.getWidth());
-                }
-                else {
-                    ball.setX(brick.getX() + brick.getWidth());
-                }
-
-                ball.setVx(-ball.getVx());
-            }
-
-            // destroy the brick
-            brickStateManager.destroyBrick(brick);
-
-            return true;
         }
+
+        return false;
     }
 
-    return false;
-}
 
     public boolean checkBottomCollision() {
         Ball ball = gameModel.getBall();
 
-        return ball.getY() + ball.getHeight() >= 600;
+        return ball.getY() + ball.getHeight() >= GameConstants.WINDOW_HEIGHT;
     }
 }

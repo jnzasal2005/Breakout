@@ -6,8 +6,8 @@ public class Paddle {
     private double x;
     private double y;
 
-    private int width = 100;
-    private int height = 15;
+    private int width = GameConstants.PADDLE_WIDTH;
+    private int height = GameConstants.PADDLE_HEIGHT;
 
     private double speed;
 
@@ -21,21 +21,13 @@ public class Paddle {
     }
 
 
-    // getters and setters
+    // getters
     public double getX() {
         return x;
     }
 
-    public void setX(double x) {
-        this.x = x;
-    }
-
     public double getY() {
         return y;
-    }
-
-    public void setY(double y) {
-        this.y = y;
     }
 
     public int getWidth() {
@@ -50,7 +42,18 @@ public class Paddle {
         return speed;
     }
 
-    public void setSpeed(double speed) {
-        this.speed = speed;
+
+    // methods
+    public void moveLeft() {
+        x = Math.max(0, x - speed);
+    }
+
+    public void moveRight() {
+        x = Math.min(GameConstants.WINDOW_WIDTH - width, x + speed);
+    }
+
+    public void reset() {
+        x = GameConstants.PADDLE_X;
+        y = GameConstants.PADDLE_Y;
     }
 }

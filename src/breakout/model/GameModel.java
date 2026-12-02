@@ -1,6 +1,8 @@
 package breakout.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class GameModel {
 
@@ -13,12 +15,16 @@ public class GameModel {
 
     // constructor
     public GameModel() {
-
+    
         //create the paddle
-        this.paddle = new Paddle(350, 545, 8);
+        this.paddle = new Paddle(
+            GameConstants.PADDLE_X,
+            GameConstants.PADDLE_Y,
+            GameConstants.PADDLE_SPEED
+        );
 
         //create the ball
-        this.ball = new Ball(392, 529, 0, 0);
+        this.ball = new Ball(GameConstants.BALL_X,GameConstants.BALL_Y, 0, 0);
 
         //create the player
         this.player = new Player();
@@ -31,18 +37,20 @@ public class GameModel {
     }
 
 
+
     //initialize the bricks
     private void initializeBricks() {
 
         bricks = new ArrayList<>();
 
-        for (int r = 0; r < 5; r++) {
-            for (int c = 0; c < 8; c++) {
+        for (int r = 0; r < GameConstants.BRICK_ROWS; r++) {
+            for (int c = 0; c < GameConstants.BRICK_COLUMNS; c++) {
 
-                double x = 39 + c * 91;
-                double y = 60 + r * 31;
+                double x = GameConstants.BRICK_START_X + c * GameConstants.BRICK_STEP_X;
 
-                Brick brick = new Brick(x, y, 85, 25);
+                double y = GameConstants.BRICK_START_Y + r * GameConstants.BRICK_STEP_Y;
+
+                Brick brick = new Brick(x, y,GameConstants.BRICK_WIDTH,GameConstants.BRICK_HEIGHT);
                 bricks.add(brick);
             }
         }
@@ -53,39 +61,29 @@ public class GameModel {
         return ball;
     }
 
-    public void setBall(Ball ball) {
-        this.ball = ball;
-    }
-
     public Paddle getPaddle() {
         return paddle;
     }
 
-    public void setPaddle(Paddle paddle) {
-        this.paddle = paddle;
+
+    public List<Brick> getBricks() {
+        return Collections.unmodifiableList(bricks);
     }
 
-    public ArrayList<Brick> getBricks() {
-        return bricks;
-    }
-
-    public void setBricks(ArrayList<Brick> bricks) {
-        this.bricks = bricks;
-    }
 
     public Player getPlayer() {
         return player;
     }
 
-    public void setPlayer(Player player) {
-        this.player = player;
-    }
+
 
     public GameState getGameState() {
         return gameState;
     }
 
+
     public void setGameState(GameState gameState) {
         this.gameState = gameState;
-    }
+}
+
 }
