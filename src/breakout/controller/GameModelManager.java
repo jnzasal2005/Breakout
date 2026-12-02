@@ -1,3 +1,5 @@
+
+
 package breakout.controller;
 
 import javax.swing.Timer;
@@ -5,30 +7,29 @@ import breakout.model.GameModel;
 import breakout.model.GameState;
 import breakout.model.GameConstants;
 import breakout.storage.HighScoreStorage;
+import breakout.view.ModelView;
 
 public class GameModelManager {
 
     // attributes
     private Timer timer;
     private GameModel gameModel;
-    private ModelViewManager modelViewManager;
+    private ModelView modelView;
     private HighScoreStorage highScoreStorage;
     private BallStateManager ballStateManager;
     private BrickStateManager brickStateManager;
-    private PaddleStateManager paddleStateManager;
     private boolean leftPressed;
     private boolean rightPressed;
 
 
     // constructor
-    public GameModelManager(GameModel gameModel, ModelViewManager modelViewManager, HighScoreStorage highScoreStorage) 
-    {
+    public GameModelManager(GameModel gameModel, ModelView modelView, HighScoreStorage highScoreStorage) {
+
         this.gameModel = gameModel;
-        this.modelViewManager = modelViewManager;
+        this.modelView = modelView;
         this.highScoreStorage = highScoreStorage;
         this.brickStateManager = new BrickStateManager(gameModel);
         this.ballStateManager = new BallStateManager(gameModel, brickStateManager);
-        this.paddleStateManager = new PaddleStateManager(gameModel);
         this.timer = new Timer(GameConstants.TIMER_DELAY, e -> gameLoop());
         this.timer.start();
     }
@@ -38,7 +39,6 @@ public class GameModelManager {
     public void startGame() {
 
         if (gameModel.getGameState() == GameState.READY) {
-
             gameModel.getBall().setVx(0);
             gameModel.getBall().setVy(-GameConstants.BALL_SPEED);
             gameModel.setGameState(GameState.RUNNING);
@@ -50,13 +50,13 @@ public class GameModelManager {
     private void gameLoop() {
 
         GameState state = gameModel.getGameState();
-
         if (state == GameState.READY) {
             movePaddle();
             ballStateManager.updateBallPositionOnPaddle();
         }
 
         else if (state == GameState.RUNNING) {
+
             movePaddle();
             ballStateManager.moveBall();
             ballStateManager.checkWallCollision();
@@ -65,6 +65,7 @@ public class GameModelManager {
             if (ballStateManager.checkBrickCollision()) {
 
                 gameModel.getPlayer().addScore(GameConstants.BRICK_SCORE);
+
                 if (brickStateManager.checkAllBricksDestroyed()) {
                     gameModel.setGameState(GameState.VICTORY);
                 }
@@ -83,9 +84,9 @@ public class GameModelManager {
         redraw();
     }
 
+
     // save high score
     private void saveHighScore() {
-
         int currentScore = gameModel.getPlayer().getScore();
         highScoreStorage.saveHighScore(currentScore);
     }
@@ -98,8 +99,9 @@ public class GameModelManager {
             gameModel.getPlayer().loseLife();
 
             if (gameModel.getPlayer().getLives() > 0) {
+
                 ballStateManager.resetBall();
-                paddleStateManager.resetPaddle();
+                gameModel.getPaddle().reset();
                 gameModel.setGameState(GameState.READY);
             }
 
@@ -109,12 +111,14 @@ public class GameModelManager {
         }
     }
 
+
     // redraw the game
     private void redraw() {
-
-        modelViewManager.setHighScore(highScoreStorage.loadHighScore());
-        modelViewManager.redraw();
+        modelView.setHighScore(highScoreStorage.loadHighScore());
+        modelView.removeAll();
+        modelView.drawGame();
     }
+
 
     // pause the game
     public void pauseGame() {
@@ -124,6 +128,7 @@ public class GameModelManager {
             redraw();
         }
     }
+
 
     // resume the game
     public void resumeGame() {
@@ -139,13 +144,15 @@ public class GameModelManager {
 
         leftPressed = false;
         rightPressed = false;
-        paddleStateManager.resetPaddle();
+        gameModel.getPaddle().reset();
         ballStateManager.resetBall();
         brickStateManager.resetBricks();
         gameModel.getPlayer().reset();
         gameModel.setGameState(GameState.READY);
+
         redraw();
     }
+
 
     // toggle between pause and resume
     public void togglePause() {
@@ -158,6 +165,7 @@ public class GameModelManager {
             resumeGame();
         }
     }
+
 
     // input flags (set by GameInputManager)
     public void setLeftPressed(boolean pressed) {
@@ -172,7 +180,7 @@ public class GameModelManager {
     // move paddle based on pressed keys
     private void movePaddle() {
 
-        if (leftPressed) {paddleStateManager.movePaddleLeft();}
-        if (rightPressed) {paddleStateManager.movePaddleRight();}
+        if (leftPressed) {gameModel.getPaddle().moveLeft();}
+        if (rightPressed) {gameModel.getPaddle().moveRight();}
     }
 }
